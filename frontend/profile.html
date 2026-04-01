@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ cá nhân - EyeCare Web</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">👁️ EyeCare</div>
+        <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+        <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+        <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
+        <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+        <a href="profile.html" class="nav-item active">⚙️ Cài đặt hệ thống</a>
+        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-title" style="margin-bottom: 20px;">
+            <h2>Hồ sơ cá nhân</h2>
+        </div>
+
+        <div class="profile-header-card">
+            <div class="profile-avatar" id="avatarLetter">A</div>
+            <div class="profile-info">
+                <h2 id="profileName">Nguyễn Văn A</h2>
+                <p>
+                    <span>📱 0912 345 678</span>
+                    <span>|</span>
+                    <span>✉️ nguyenvana@email.com</span>
+                </p>
+                <div class="premium-badge">
+                    ⭐ Thành viên Premium
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="health-summary">
+                <div class="section-title">📊 Tóm tắt sức khỏe mắt</div>
+                <div class="health-grid">
+                    <div class="health-item">
+                        <h3>-0.75D</h3>
+                        <p>Mắt trái</p>
+                    </div>
+                    <div class="health-item">
+                        <h3>-0.50D</h3>
+                        <p>Mắt phải</p>
+                    </div>
+                    <div class="health-item">
+                        <h3 style="color: #333;">10/01</h3>
+                        <p>Khám gần nhất</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-summary">
+                <div class="activity-box bg-blue-light">
+                    <h3>4</h3>
+                    <p>Lần khám</p>
+                </div>
+                <div class="activity-box bg-green-light">
+                    <h3>2</h3>
+                    <p>Đơn thuốc</p>
+                </div>
+                <div class="activity-box bg-orange-light">
+                    <h3>1</h3>
+                    <p>Lịch sắp tới</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 15px; color: #333; font-size: 18px;">Cài đặt & Tài khoản</h3>
+        <div class="settings-section">
+            <div class="settings-list">
+                
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <div class="s-icon" style="background:#f4f6f8; color:#555;">👤</div>
+                        <div class="s-info">
+                            <h4>Thông tin cá nhân</h4>
+                            <p>Cập nhật hồ sơ</p>
+                        </div>
+                    </div>
+                    <div style="color: #ccc; font-weight: bold;">&gt;</div>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <div class="s-icon" style="background:#FFF3E0; color:#E65100;">🔔</div>
+                        <div class="s-info">
+                            <h4>Thông báo</h4>
+                            <p>Quản lý thông báo</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <div class="s-icon" style="background:#E8F5E9; color:#2E7D32;">🔒</div>
+                        <div class="s-info">
+                            <h4>Bảo mật</h4>
+                            <p>Mật khẩu & xác thực</p>
+                        </div>
+                    </div>
+                    <div style="color: #ccc; font-weight: bold;">&gt;</div>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <div class="s-icon" style="background:#E3F2FD; color:#1565C0;">💳</div>
+                        <div class="s-info">
+                            <h4>Phương thức thanh toán</h4>
+                            <p>Thẻ & ví điện tử đã lưu</p>
+                        </div>
+                    </div>
+                    <div style="color: #ccc; font-weight: bold;">&gt;</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

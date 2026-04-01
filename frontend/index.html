@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ thống EyeCare - Đăng nhập</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-layout { display: flex; height: 100vh; width: 100vw; }
+        .login-left { flex: 1.2; background: var(--primary); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .login-right { flex: 1; display: flex; justify-content: center; align-items: center; background: #fff; }
+        .login-form { width: 100%; max-width: 380px; padding: 20px; }
+        .toggle-link { color: var(--primary); cursor: pointer; font-weight: bold; text-decoration: underline; margin-left: 5px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #444; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="login-layout">
+        <div class="login-left">
+            <div style="font-size: 100px; margin-bottom: 20px;">👁️</div>
+            <h1 style="font-size: 45px; margin-bottom: 15px;">Hệ thống EyeCare</h1>
+            <p style="font-size: 18px; opacity: 0.9;">Giải pháp quản lý phòng khám mắt chuyên nghiệp</p>
+        </div>
+
+        <div class="login-right">
+            <div id="loginSection" class="login-form">
+                <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 10px;">Đăng nhập</h2>
+                <p style="color: var(--text-sub); margin-bottom: 30px;">Chào mừng bạn quay trở lại làm việc!</p>
+                
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" id="loginPhone" class="form-input" placeholder="Nhập số điện thoại">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="loginPass" class="form-input" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 10px; padding: 15px;" onclick="handleLogin()">Đăng nhập ngay</button>
+                <p style="margin-top: 20px; text-align: center; font-size: 14px;">Chưa có tài khoản? <span class="toggle-link" onclick="toggleForm()">Đăng ký tài khoản mới</span></p>
+            </div>
+
+            <div id="registerSection" class="login-form hidden">
+                <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 10px;">Đăng ký</h2>
+                <p style="color: var(--text-sub); margin-bottom: 30px;">Tạo tài khoản quản trị mới cho phòng khám</p>
+                
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Nhập tên của bạn">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" id="regPhone" class="form-input" placeholder="Dùng làm tài khoản đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="regPass" class="form-input" placeholder="Tối thiểu 6 ký tự">
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 10px; padding: 15px; background: #2ECC71;" onclick="handleRegister()">Tạo tài khoản</button>
+                <p style="margin-top: 20px; text-align: center; font-size: 14px;">Đã có tài khoản? <span class="toggle-link" onclick="toggleForm()">Quay lại Đăng nhập</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function toggleForm() {
+            document.getElementById('loginSection').classList.toggle('hidden');
+            document.getElementById('registerSection').classList.toggle('hidden');
+        }
+
+        async function handleLogin() {
+            const phone = document.getElementById('loginPhone').value.trim();
+            const password = document.getElementById('loginPass').value.trim();
+
+            if(!phone || !password) return alert("Vui lòng nhập đủ thông tin!");
+
+            try {
+                const res = await api.login({ phone, password });
+                if(res.success) {
+                    localStorage.setItem('user', JSON.stringify(res.user));
+                    window.location.href = 'home.html';
+                } else {
+                    alert(res.message);
+                }
+            } catch (err) { alert("Lỗi kết nối máy chủ!"); }
+        }
+
+        async function handleRegister() {
+            const fullName = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPass').value.trim();
+
+            if(!fullName || !phone || !password) return alert("Vui lòng điền đủ các trường!");
+
+            try {
+                const res = await api.register({ fullName, phone, password });
+                if(res.success) {
+                    alert("Đăng ký thành công! Bạn có thể đăng nhập ngay.");
+                    toggleForm();
+                } else {
+                    alert(res.message);
+                }
+            } catch (err) { alert("Lỗi kết nối máy chủ!"); }
+        }
+    </script>
+</body>
+</html>

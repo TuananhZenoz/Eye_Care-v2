@@ -1,0 +1,267 @@
+/* --- TỔNG THỂ --- */
+:root {
+    --primary-gradient: linear-gradient(135deg, #0A4A9B, #1A73E8);
+    --success-color: #2ECC71;
+    --danger-color: #E74C3C;
+    --warning-color: #F1C40F;
+}
+
+/* BẢNG THỐNG KÊ (DASHBOARD) - Hiệu ứng Gradient */
+.summary-dashboard {
+    display: flex;
+    background: var(--primary-gradient);
+    border-radius: 20px;
+    padding: 30px 10px;
+    margin-bottom: 30px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(10, 74, 155, 0.2);
+}
+
+.stat-box {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-box:last-child { border-right: none; }
+
+.stat-box h2 {
+    font-size: 38px;
+    margin: 0 0 5px 0;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-box p {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* BỘ LỌC (FILTERS) - Nút dạng Pill chuyên nghiệp */
+.filter-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 5px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid #e0e6ed;
+    background: white;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.filter-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.filter-btn.active {
+    background: #0A4A9B;
+    color: white;
+    border-color: #0A4A9B;
+    box-shadow: 0 4px 12px rgba(10, 74, 155, 0.25);
+}
+
+/* DANH SÁCH THẺ (HISTORY CARDS) */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.history-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+}
+
+.history-card:hover {
+    transform: scale(1.01) translateX(5px);
+    border-color: #bfdbfe;
+    box-shadow: 0 10px 25px rgba(10, 74, 155, 0.08);
+}
+
+/* Khối Ngày Tháng Bên Trái (Thiết kế dạng Lốc lịch) */
+.date-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    height: 90px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    margin-right: 25px;
+    overflow: hidden;
+}
+
+.date-badge .month {
+    width: 100%;
+    background: #0A4A9B;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.date-badge .day {
+    font-size: 32px;
+    font-weight: 900;
+    color: #1e293b;
+    padding: 10px 0;
+}
+
+/* Chi tiết Ở Giữa */
+.card-details { flex: 1; }
+
+.service-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.booking-code {
+    font-size: 11px;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.info-row {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-row strong { color: #334155; }
+
+.time-highlight {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid #ffedd5;
+}
+
+/* Trạng Thái và Giá Tiền Bên Phải */
+.status-price {
+    min-width: 200px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.status-pill {
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+}
+
+.status-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-upcoming { background: #eff6ff; color: #1d4ed8; }
+.status-upcoming::before { background: #1d4ed8; }
+
+.status-completed { background: #f0fdf4; color: #15803d; }
+.status-completed::before { background: #15803d; }
+
+.status-cancelled { background: #fef2f2; color: #b91c1c; }
+.status-cancelled::before { background: #b91c1c; }
+
+.price-text {
+    font-size: 22px;
+    font-weight: 900;
+    color: #0A4A9B;
+}
+
+/* Nhóm Nút Bấm */
+.action-btns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-complete {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+}
+
+.btn-complete:hover { background: #27ae60; transform: translateY(-2px); }
+
+.cancel-btn {
+    background: white;
+    border: 1px solid #fecaca;
+    color: #ef4444;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cancel-btn:hover { background: #fef2f2; }
+
+.btn-delete-final {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-delete-final:hover { background: #fecaca; color: #b91c1c; border-color: #f87171; }

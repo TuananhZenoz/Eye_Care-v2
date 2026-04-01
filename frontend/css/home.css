@@ -1,0 +1,53 @@
+/* --- BỐ CỤC LƯỚI --- */
+.dashboard-layout { display: flex; gap: 20px; align-items: stretch; } /* Kéo 2 cột cao bằng nhau */
+.dashboard-card { 
+    background: white; 
+    border-radius: 16px; 
+    padding: 25px; 
+    box-shadow: 0 2px 12px rgba(0,0,0,0.03); 
+    border: 1px solid #f4f6f8; 
+}
+
+/* --- TIÊU ĐỀ CARD --- */
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.card-title { color: #0A4A9B; font-size: 18px; display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 700; }
+.view-all { color: #0A4A9B; font-size: 14px; text-decoration: none; font-weight: 600; }
+.view-all:hover { text-decoration: underline; }
+
+/* --- CỘT TRÁI: LỊCH KHÁM --- */
+.upcoming-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f4f6f8; }
+.upcoming-item:last-child { border-bottom: none; padding-bottom: 0; }
+.upcoming-item:first-child { padding-top: 0; }
+
+.u-left { display: flex; align-items: center; gap: 15px; }
+.u-icon { width: 42px; height: 42px; background: #f4f6f8; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; color: #666; }
+.u-info h4 { margin: 0 0 5px 0; color: #333; font-size: 15px; font-weight: 700; }
+.u-info p { margin: 0; color: #888; font-size: 13px; }
+
+.u-right { text-align: right; }
+.u-right h4 { margin: 0 0 5px 0; color: #0A4A9B; font-size: 16px; font-weight: 700; }
+.u-right p { margin: 0; color: #888; font-size: 12px; }
+
+/* --- CỘT PHẢI: THỐNG KÊ --- */
+.stat-box-new { display: flex; align-items: center; gap: 15px; padding: 20px; border-radius: 16px; margin-bottom: 15px; }
+.bg-purple-light { background: #f8f9fc; } 
+.bg-orange-light-2 { background: #fdfaf4; } 
+
+.s-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 24px; }
+.s-icon.purple { background: #eef0f8; color: #4a4d70; }
+.s-icon.orange { background: #fdf0e0; color: #d98a53; }
+
+.s-info p { margin: 0 0 5px 0; color: #777; font-size: 14px; }
+.s-info h3 { margin: 0; color: #0A4A9B; font-size: 26px; font-weight: 700; }
+
+/* --- CÁC THÀNH PHẦN KHÁC --- */
+.home-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tip-box { background: #FFF9C4; color: #D4AC0D; padding: 10px 20px; border-radius: 10px; font-size: 14px; }
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+.service-card { text-align: center; cursor: pointer; padding: 25px; border-radius: 15px; transition: 0.2s; }
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.05); }
+.service-card .icon { font-size: 35px; margin-bottom: 10px; }
+.bg-blue-light { background: #E3F2FD; }
+.bg-green-light { background: #E8F5E9; }
+.bg-orange-light { background: #FFF3E0; }
+.bg-pink-light { background: #FCE4EC; }

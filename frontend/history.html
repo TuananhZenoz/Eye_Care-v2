@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử khám - EyeCare Web</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">👁️ EyeCare</div>
+        <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+        <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+        <a href="history.html" class="nav-item active">📋 Lịch sử khám</a>
+        <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+        <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-title" style="margin-bottom: 25px;">
+            <div>
+                <h2 style="font-size: 28px; font-weight: 800; color: #1e293b;">Lịch sử khám bệnh</h2>
+                <p id="totalCount" style="color: #64748b; font-size: 14px; margin-top: 5px; font-weight: 500;">0 lịch khám • MongoDB</p>
+            </div>
+        </div>
+
+        <div class="summary-dashboard">
+            <div class="stat-box">
+                <h2 id="stat-completed">0</h2>
+                <p>Hoàn thành</p>
+            </div>
+            <div class="stat-box">
+                <h2 id="stat-upcoming">0</h2>
+                <p>Sắp tới</p>
+            </div>
+            <div class="stat-box">
+                <h2 id="stat-cancelled">0</h2>
+                <p>Đã hủy</p>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterHistory('all', this)">Tất cả</button>
+            <button class="filter-btn" onclick="filterHistory('upcoming', this)">📅 Sắp tới</button>
+            <button class="filter-btn" onclick="filterHistory('completed', this)">✅ Hoàn thành</button>
+            <button class="filter-btn" onclick="filterHistory('cancelled', this)">❌ Đã hủy</button>
+        </div>
+
+        <div id="appt-list" class="history-list">
+            <p style="text-align:center; padding: 50px; color: #94a3b8;">Đang tải dữ liệu từ MongoDB...</p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/history.js?v=4"></script>
+</body>
+</html>

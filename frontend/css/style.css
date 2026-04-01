@@ -1,0 +1,71 @@
+:root {
+    --primary: #0A4A9B;
+    --bg: #F0F4F8;
+    --text-main: #333;
+    --text-sub: #777;
+    --white: #FFFFFF;
+    --sidebar-width: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { display: flex; background: var(--bg); height: 100vh; overflow: hidden; }
+
+/* --- SIDEBAR BÊN TRÁI (ĐÃ ĐỔI NỀN XANH) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--primary); /* Đổ toàn bộ nền thành màu xanh nước biển */
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    z-index: 10;
+}
+.sidebar-logo {
+    font-size: 28px; font-weight: bold; color: var(--white); /* Đổi chữ logo thành màu trắng */
+    text-align: center; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.nav-item {
+    padding: 15px 25px; 
+    color: rgba(255, 255, 255, 0.7); /* Các mục menu chưa chọn sẽ là màu trắng hơi mờ */
+    text-decoration: none; font-size: 16px;
+    display: flex; align-items: center; gap: 15px; border-left: 4px solid transparent; transition: 0.2s;
+}
+
+/* Hiệu ứng khi được chọn hoặc di chuột qua */
+.nav-item:hover, .nav-item.active {
+    background: rgba(255, 255, 255, 0.1); /* Nền sáng lên 1 chút */
+    color: var(--white); /* Chữ sáng rực lên */
+    border-left: 4px solid #FFC107; /* Viền vàng */
+    font-weight: bold;
+}
+
+/* Nút đăng xuất (Ghi đè màu đỏ cũ bằng màu cam sáng cho dễ nhìn trên nền xanh) */
+.nav-item[href="index.html"] {
+    color: #FF8A80 !important;
+}
+
+/* --- NỘI DUNG CHÍNH BÊN PHẢI --- */
+.main-content {
+    flex: 1; padding: 40px; overflow-y: auto; background: var(--bg);
+}
+
+.header-title { font-size: 26px; color: var(--text-main); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+
+/* Grid & Cards */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+.card { background: var(--white); border-radius: 12px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+/* Danh sách/Bảng */
+.table-wrapper { background: var(--white); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.list-item { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+.list-item:last-child { border-bottom: none; }
+.avatar { width: 50px; height: 50px; background: #E0EFFF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 15px; }
+
+/* Form & Nút bấm */
+.form-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #F8F9FA; outline: none; margin-bottom: 15px; font-size: 15px; }
+.btn-primary { background: var(--primary); color: var(--white); border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;}
+
+.hidden { display: none !important; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }

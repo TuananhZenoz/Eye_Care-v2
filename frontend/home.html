@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tổng quan - EyeCare Web</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">👁️ EyeCare</div>
+        <a href="home.html" class="nav-item active">🏠 Tổng quan</a>
+        <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+        <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
+        <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+        <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+    </div>
+
+    <div class="main-content">
+        <div class="home-header">
+            <div>
+                <h2 id="welcomeText" style="color:#333; margin-bottom:5px;">Xin chào, Quản trị viên! 👋</h2>
+                <p style="color: #777; font-size: 14px;">Hôm nay là một ngày tuyệt vời để làm việc.</p>
+            </div>
+            <div class="tip-box">
+                💡 <b>Mẹo:</b> Khám mắt định kỳ 6 tháng hoặc 1 năm một lần để phát hiện sớm bệnh lý.
+            </div>
+        </div>
+
+        <h3 style="color: var(--primary); margin: 20px 0 15px;">Dịch vụ phòng khám</h3>
+        <div class="services-grid">
+            <div class="service-card bg-blue-light" onclick="window.location.href='booking.html'">
+                <div class="icon">👁️</div>
+                <h3 style="color:#333; font-size:15px; margin:0;">Khám tổng quát</h3>
+            </div>
+            <div class="service-card bg-green-light" onclick="window.location.href='booking.html'">
+                <div class="icon">🔬</div>
+                <h3 style="color:#333; font-size:15px; margin:0;">Đo khúc xạ</h3>
+            </div>
+            <div class="service-card bg-orange-light" onclick="window.location.href='booking.html'">
+                <div class="icon">💊</div>
+                <h3 style="color:#333; font-size:15px; margin:0;">Điều trị bệnh</h3>
+            </div>
+            <div class="service-card bg-pink-light" onclick="window.location.href='booking.html'">
+                <div class="icon">⚡</div>
+                <h3 style="color:#333; font-size:15px; margin:0;">Laser mắt</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-layout">
+            
+            <div class="dashboard-card" style="flex: 2;">
+                <div class="card-header">
+                    <h3 class="card-title">🗓️ Lịch khám sắp tới</h3>
+                    <a href="history.html" class="view-all">Xem tất cả →</a>
+                </div>
+                
+                <div id="upcomingList">
+                    <p style="text-align:center; padding: 30px; color: #999;">Đang tải dữ liệu từ máy chủ...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card" style="flex: 1; display: flex; flex-direction: column;">
+                <div class="card-header">
+                    <h3 class="card-title">📊 Thống kê hệ thống</h3>
+                </div>
+                
+                <div class="stat-box-new bg-purple-light">
+                    <div class="s-icon purple">👥</div>
+                    <div class="s-info">
+                        <p>Tổng bệnh nhân</p>
+                        <h3 id="totalPatients">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-box-new bg-orange-light-2">
+                    <div class="s-icon orange">📋</div>
+                    <div class="s-info">
+                        <p>Tổng lịch khám</p>
+                        <h3 id="totalBookings">0</h3>
+                    </div>
+                </div>
+
+                <button onclick="window.location.href='patients.html'" style="width: 100%; margin-top: auto; padding: 15px; border-radius: 12px; background: #2ECC71; border: none; color: white; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);">
+                    + Thêm bệnh nhân mới
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/home.js?v=7"></script>
+</body>
+</html>

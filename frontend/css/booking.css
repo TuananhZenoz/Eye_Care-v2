@@ -1,0 +1,68 @@
+/* CSS GIAO DIỆN STEP-BY-STEP */
+.booking-container { max-width: 700px; margin: 0 auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+
+.stepper { display: flex; justify-content: space-between; margin-bottom: 30px; position: relative; }
+.stepper::before { content: ''; position: absolute; top: 15px; left: 10%; right: 10%; height: 3px; background: #e0e0e0; z-index: 1; }
+.step { position: relative; z-index: 2; text-align: center; flex: 1; color: #999; font-weight: bold; }
+.step .circle { width: 35px; height: 35px; background: #e0e0e0; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 14px; transition: 0.3s; border: 3px solid white; }
+.step.active .circle { background: #FFC107; color: #333; }
+.step.done .circle { background: var(--primary); }
+.step.active { color: var(--primary); }
+.step span { font-size: 13px; }
+
+.search-patient { padding: 15px; border-radius: 12px; border: 1px solid #ddd; width: 100%; font-size: 15px; margin-bottom: 20px; outline: none; background: #f8f9fa; }
+.patient-avatar { width: 45px; height: 45px; background: #FFD54F; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 15px; }
+
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+.select-card { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border: 1px solid #eee; border-radius: 15px; cursor: pointer; transition: 0.2s; }
+.select-card:hover { border-color: #bbdefb; }
+.select-card.selected { border-color: var(--primary); background: #E3F2FD; box-shadow: 0 4px 10px rgba(10, 74, 155, 0.1); }
+.select-card .icon { font-size: 28px; margin-right: 15px; background: white; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.select-card .info { flex: 1; }
+.select-card .radio-circle { width: 22px; height: 22px; border: 2px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.select-card.selected .radio-circle { border-color: var(--primary); }
+.select-card.selected .radio-circle::after { content: ''; width: 12px; height: 12px; background: var(--primary); border-radius: 50%; }
+
+.time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.time-btn { padding: 15px 10px; border: 1px solid #ddd; border-radius: 12px; background: white; cursor: pointer; text-align: center; transition: 0.2s; font-size: 16px; font-weight: bold; color: #555; }
+.time-btn:hover:not(.full) { border-color: var(--primary); color: var(--primary); }
+.time-btn.selected { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 10px rgba(10, 74, 155, 0.3); }
+.time-btn.full { background: #FDEDEC; color: #E74C3C; border-color: #fadbd8; cursor: not-allowed; opacity: 0.7; }
+.time-btn small { display: block; font-size: 11px; font-weight: normal; margin-top: 5px; }
+
+.btn-bottom { display: flex; justify-content: space-between; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+.btn-bottom button { width: 48%; padding: 15px; font-size: 16px; border-radius: 30px; cursor: pointer; }
+.section-title { font-size: 18px; color: #333; margin: 25px 0 15px; display: flex; align-items: center; gap: 8px;}
+
+/* =========================================
+   PHẦN BỊ THIẾU: CSS CHO MODAL THÔNG BÁO 
+========================================= */
+.modal-overlay {
+    position: fixed; 
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.6); 
+    display: none; /* QUAN TRỌNG: Giấu nó đi mặc định */
+    justify-content: center; align-items: center; 
+    z-index: 10000;
+}
+
+/* Khi có class .active thì nó mới hiện lên */
+.modal-overlay.active { 
+    display: flex !important; 
+}
+
+.modal-content {
+    background: white; 
+    width: 450px; 
+    max-height: 90vh; 
+    border-radius: 20px;
+    position: relative; 
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4); 
+    animation: zoomIn 0.2s ease-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,70 @@
+/* --- TRANG QUẢN LÝ BỆNH NHÂN --- */
+
+/* Thanh công cụ (Toolbar) */
+.toolbar-container {
+    background: white; padding: 20px; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    border: 1px solid #f4f6f8; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+.search-wrapper { flex: 1; position: relative; }
+.search-wrapper input {
+    width: 100%; padding: 12px 15px 12px 40px; border: 1px solid #ddd; border-radius: 10px;
+    font-size: 14px; background: #f9fafc; transition: 0.2s; outline: none;
+}
+.search-wrapper input:focus { background: white; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10, 74, 155, 0.1); }
+.search-wrapper::before { content: '🔍'; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #999; }
+
+.action-group { display: flex; gap: 10px; align-items: center; }
+.btn-secondary { background: white; border: 1px solid #ddd; padding: 10px 15px; border-radius: 8px; color: #555; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+.btn-secondary:hover { background: #f4f6f8; }
+.btn-add { background: #FFC107; border: none; padding: 10px 20px; border-radius: 8px; color: #333; font-weight: bold; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+.btn-add:hover { background: #FFB300; transform: translateY(-2px); }
+
+/* --- BẢNG DỮ LIỆU --- */
+.table-wrapper { background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); border: 1px solid #f4f6f8; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { background: #f8f9fc; color: #6e7687; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 16px 20px; border-bottom: 2px solid #edf0f5; letter-spacing: 0.5px; }
+td { padding: 16px 20px; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover { background: #fafbfc; }
+
+/* Thành phần trong bảng */
+.patient-cell { display: flex; align-items: center; gap: 12px; }
+.p-avatar { width: 40px; height: 40px; background: #E3F2FD; color: #0A4A9B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; }
+.p-name { color: #333; font-weight: bold; font-size: 15px; margin-bottom: 3px; }
+.p-id { color: #999; font-size: 12px; }
+
+.text-main { color: #333; font-weight: 600; font-size: 14px; margin-bottom: 3px;}
+.text-sub { color: #777; font-size: 13px; }
+
+/* Nhãn Y tế & Nút thao tác */
+.badge { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; margin-right: 5px; margin-bottom: 5px;}
+.badge-blood { background: #FCE4EC; color: #D81B60; }
+.action-btns { display: flex; gap: 8px; }
+.btn-icon { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
+.btn-edit { background: #E3F2FD; color: #0A4A9B; } .btn-edit:hover { background: #bbdefb; }
+.btn-copy { background: #f4f6f8; color: #555; } .btn-copy:hover { background: #e2e8f0; }
+.btn-del { background: #FDEDEC; color: #E74C3C; } .btn-del:hover { background: #fadbd8; }
+
+/* --- DROPDOWN, MODAL, PAGINATION --- */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); padding: 12px 16px; z-index: 1; border-radius: 8px; right: 0; }
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content label { display: block; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+
+.pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 0 10px; }
+.page-btns button { padding: 8px 15px; margin-left: 5px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 6px; transition: 0.2s;}
+.page-btns button:hover:not(:disabled) { background: #0A4A9B; color: white; }
+.page-btns button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hidden { display: none !important; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 10000; }
+.modal-overlay.active { display: flex !important; }
+.modal-content { background: white; width: 650px; max-height: 90vh; border-radius: 20px; position: relative; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation: zoomIn 0.2s ease-out; }
+.modal-body { padding: 30px; overflow-y: auto; }
+.close-btn { position: absolute; top: 15px; right: 20px; background: #eee; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; z-index: 100; }
+@keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.custom-radio input { display: none; }
+.custom-radio span { display: block; text-align: center; padding: 10px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; background: #F8F9FA; font-weight: bold; font-size: 13px; }
+.radio-red input:checked + span { border-color: #E74C3C; color: #E74C3C; background: #FDEDEC; }
