@@ -10,16 +10,14 @@ app.use(
     origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
-  })
+  }),
 );
 
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
   res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  if (req.method === "OPTIONS") {
-    return res.sendStatus(200);
-  }
+  if (req.method === "OPTIONS") return res.sendStatus(200);
   next();
 });
 
@@ -33,9 +31,8 @@ mongoose
 // --- ROUTES ---
 app.use("/api/patients", require("./routes/patient"));
 app.use("/api/bookings", require("./routes/booking"));
-
-// THÊM DÒNG NÀY VÀO ĐÂY:
-app.use("/api/auth", require("./routes/auth")); 
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/medical-records", require("./routes/medicalRecord")); // ← THÊM MỚI
 
 app.get("/", (req, res) => res.json({ message: "👁️ EyeCare API đang chạy!" }));
 

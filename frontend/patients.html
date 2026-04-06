@@ -1,111 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Quản lý Bệnh nhân Pro - EyeCare</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/patients.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/patients.css" />
+  </head>
+  <body>
     <div class="sidebar">
-        <div class="sidebar-logo">👁️ EyeCare</div>
-        <a href="home.html" class="nav-item">🏠 Tổng quan</a>
-        <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
-        <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
-        <a href="patients.html" class="nav-item active">👥 Quản lý Bệnh nhân</a>
-        <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
-        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+      <div class="sidebar-logo">👁️ EyeCare</div>
+      <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+      <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+      <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
+      <a href="medical-records.html" class="nav-item">🩺 Hồ sơ bệnh án</a>
+      <a href="patients.html" class="nav-item active">👥 Quản lý Bệnh nhân</a>
+      <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+      <a
+        href="index.html"
+        class="nav-item"
+        style="margin-top: auto; color: #ff8a80 !important"
+        >🚪 Đăng xuất</a
+      >
     </div>
 
     <div class="main-content">
-        <div class="header-title">
-            <h2>Quản lý Bệnh nhân</h2>
+      <div class="header-title">
+        <h2>Quản lý Bệnh nhân</h2>
+      </div>
+
+      <div class="toolbar-container">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm tên, mã, SĐT, địa chỉ... (Alt+F)"
+            oninput="handleSearch()"
+          />
         </div>
 
-        <div class="toolbar-container">
-            <div class="search-wrapper">
-                <input type="text" id="searchInput" placeholder="Tìm tên, mã, SĐT, địa chỉ... (Alt+F)" oninput="handleSearch()">
-            </div>
-            
-            <div class="action-group">
-                <button class="btn-icon btn-copy hidden" id="btnCopySelected" onclick="copySelected()">Sao chép (0)</button>
-                <button class="btn-icon btn-del hidden" id="btnDeleteSelected" onclick="deleteSelected()">Xóa hàng loạt</button>
+        <div class="action-group">
+          <button
+            class="btn-icon btn-copy hidden"
+            id="btnCopySelected"
+            onclick="copySelected()"
+          >
+            Sao chép (0)
+          </button>
+          <button
+            class="btn-icon btn-del hidden"
+            id="btnDeleteSelected"
+            onclick="deleteSelected()"
+          >
+            Xóa hàng loạt
+          </button>
 
-                <div class="dropdown">
-                    <button class="btn-secondary">⚙️ Hiện cột</button>
-                    <div class="dropdown-content" id="columnToggle"></div>
-                </div>
+          <div class="dropdown">
+            <button class="btn-secondary">⚙️ Hiện cột</button>
+            <div class="dropdown-content" id="columnToggle"></div>
+          </div>
 
-                <button class="btn-secondary" onclick="exportJSON()">📥 Xuất JSON</button>
-                <button class="btn-secondary" onclick="exportExcel()" style="color:#28a745; border-color:#28a745; background:#e8f5e9;">📊 Xuất Excel</button>
-                <button class="btn-add" onclick="openAddModal()">+ Thêm mới (Alt+N)</button>
-            </div>
+          <button class="btn-secondary" onclick="exportJSON()">
+            📥 Xuất JSON
+          </button>
+          <button
+            class="btn-secondary"
+            onclick="exportExcel()"
+            style="color: #28a745; border-color: #28a745; background: #e8f5e9"
+          >
+            📊 Xuất Excel
+          </button>
+          <button class="btn-add" onclick="openAddModal()">
+            + Thêm mới (Alt+N)
+          </button>
         </div>
+      </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 5%; text-align: center;"><input type="checkbox" id="selectAll" onclick="toggleSelectAll()"></th>
-                        <th class="col-name" style="width: 25%;">Bệnh nhân</th>
-                        <th class="col-dob" style="width: 15%;">Ngày sinh</th>
-                        <th class="col-address" style="width: 15%;">Địa chỉ</th>
-                        <th class="col-phone" style="width: 15%;">Liên hệ & BHYT</th>
-                        <th class="col-health" style="width: 10%;">Y tế</th>
-                        <th style="width: 15%; text-align: center;">Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody id="patientData">
-                    <tr><td colspan="7" style="text-align:center; padding: 40px;">Đang tải dữ liệu...</td></tr>
-                </tbody>
-            </table>
-        </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 5%; text-align: center">
+                <input
+                  type="checkbox"
+                  id="selectAll"
+                  onclick="toggleSelectAll()"
+                />
+              </th>
+              <th class="col-name" style="width: 25%">Bệnh nhân</th>
+              <th class="col-dob" style="width: 15%">Ngày sinh</th>
+              <th class="col-address" style="width: 15%">Địa chỉ</th>
+              <th class="col-phone" style="width: 15%">Liên hệ & BHYT</th>
+              <th class="col-health" style="width: 10%">Y tế</th>
+              <th style="width: 15%; text-align: center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="patientData">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 40px">
+                Đang tải dữ liệu...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="pagination">
-            <div id="pageInfo">Trang 1 / 1</div>
-            <div class="page-btns">
-                <button id="prevBtn" onclick="prevPage()">Trước</button>
-                <button id="nextBtn" onclick="nextPage()">Sau</button>
-            </div>
+      <div class="pagination">
+        <div id="pageInfo">Trang 1 / 1</div>
+        <div class="page-btns">
+          <button id="prevBtn" onclick="prevPage()">Trước</button>
+          <button id="nextBtn" onclick="nextPage()">Sau</button>
         </div>
+      </div>
     </div>
 
     <div class="modal-overlay" id="addPatientModal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('addPatientModal')">✕</button>
-            <div class="modal-body">
-                <h2 id="modalTitle" style="color:var(--primary); margin-bottom:20px;">Thêm mới</h2>
-                <input type="text" id="pName" class="form-input" placeholder="Họ và tên *">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
-                    <input type="text" id="pDob" class="form-input" placeholder="Ngày/Tháng/Năm (VD: 19/03/2005)" maxlength="10" oninput="formatDateInput(this)">
-                    <div style="display:flex; gap:10px; align-items:center;">
-                        <label><input type="radio" name="pGender" value="Nam" checked> Nam</label>
-                        <label><input type="radio" name="pGender" value="Nữ"> Nữ</label>
-                    </div>
-                </div>
-                <input type="text" id="pPhone" class="form-input" placeholder="Số điện thoại * (VD: 0987654321)">
-                <input type="text" id="pAddress" class="form-input" placeholder="Địa chỉ *">
-                <input type="text" id="pIns" class="form-input" placeholder="Mã BHYT *">
-                <div class="radio-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:15px 0;">
-                    <label class="custom-radio radio-red"><input type="radio" name="pBlood" value="O+" checked><span>O+</span></label>
-                    <label class="custom-radio radio-red"><input type="radio" name="pBlood" value="A+"><span>A+</span></label>
-                    <label class="custom-radio radio-red"><input type="radio" name="pBlood" value="B+"><span>B+</span></label>
-                    <label class="custom-radio radio-red"><input type="radio" name="pBlood" value="AB+"><span>AB+</span></label>
-                </div>
-                <input type="text" id="pHistory" class="form-input" placeholder="Tiền sử bệnh mắt">
-                <button class="btn-primary" style="width:100%; padding:15px; margin-top:10px;" onclick="savePatient()">💾 Lưu (Alt+S)</button>
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('addPatientModal')">
+          ✕
+        </button>
+        <div class="modal-body">
+          <h2
+            id="modalTitle"
+            style="color: var(--primary); margin-bottom: 20px"
+          >
+            Thêm mới
+          </h2>
+          <input
+            type="text"
+            id="pName"
+            class="form-input"
+            placeholder="Họ và tên *"
+          />
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px;
+              margin-top: 10px;
+            "
+          >
+            <input
+              type="text"
+              id="pDob"
+              class="form-input"
+              placeholder="Ngày/Tháng/Năm (VD: 19/03/2005)"
+              maxlength="10"
+              oninput="formatDateInput(this)"
+            />
+            <div style="display: flex; gap: 10px; align-items: center">
+              <label
+                ><input type="radio" name="pGender" value="Nam" checked />
+                Nam</label
+              >
+              <label><input type="radio" name="pGender" value="Nữ" /> Nữ</label>
             </div>
+          </div>
+          <input
+            type="text"
+            id="pPhone"
+            class="form-input"
+            placeholder="Số điện thoại * (VD: 0987654321)"
+          />
+          <input
+            type="text"
+            id="pAddress"
+            class="form-input"
+            placeholder="Địa chỉ *"
+          />
+          <input
+            type="text"
+            id="pIns"
+            class="form-input"
+            placeholder="Mã BHYT *"
+          />
+          <div
+            class="radio-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 10px;
+              margin: 15px 0;
+            "
+          >
+            <label class="custom-radio radio-red"
+              ><input type="radio" name="pBlood" value="O+" checked /><span
+                >O+</span
+              ></label
+            >
+            <label class="custom-radio radio-red"
+              ><input type="radio" name="pBlood" value="A+" /><span
+                >A+</span
+              ></label
+            >
+            <label class="custom-radio radio-red"
+              ><input type="radio" name="pBlood" value="B+" /><span
+                >B+</span
+              ></label
+            >
+            <label class="custom-radio radio-red"
+              ><input type="radio" name="pBlood" value="AB+" /><span
+                >AB+</span
+              ></label
+            >
+          </div>
+          <input
+            type="text"
+            id="pHistory"
+            class="form-input"
+            placeholder="Tiền sử bệnh mắt"
+          />
+          <button
+            class="btn-primary"
+            style="width: 100%; padding: 15px; margin-top: 10px"
+            onclick="savePatient()"
+          >
+            💾 Lưu (Alt+S)
+          </button>
         </div>
+      </div>
     </div>
 
     <div class="modal-overlay" id="successModal">
-        <div class="modal-content" style="max-width:350px; text-align:center; padding:40px;">
-            <div style="background:#2ECC71; color:white; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; margin:0 auto 20px;">✓</div>
-            <button class="btn-primary" style="margin-top:20px;" onclick="closeModal('successModal')">Xong</button>
+      <div
+        class="modal-content"
+        style="max-width: 350px; text-align: center; padding: 40px"
+      >
+        <div
+          style="
+            background: #2ecc71;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+          "
+        >
+          ✓
         </div>
+        <button
+          class="btn-primary"
+          style="margin-top: 20px"
+          onclick="closeModal('successModal')"
+        >
+          Xong
+        </button>
+      </div>
     </div>
 
     <script src="js/api.js"></script>
     <script src="js/patients.js?v=4"></script>
-</body>
+  </body>
 </html>

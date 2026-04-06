@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hồ sơ bệnh án - EyeCare Web</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/medical-records.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="sidebar-logo">👁️ EyeCare</div>
+      <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+      <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+      <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
+      <a href="medical-records.html" class="nav-item active"
+        >🩺 Hồ sơ bệnh án</a
+      >
+      <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+      <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+      <a
+        href="index.html"
+        class="nav-item"
+        style="margin-top: auto; color: #ff8a80 !important"
+        >🚪 Đăng xuất</a
+      >
+    </div>
+
+    <div class="main-content">
+      <div class="mr-page-header">
+        <h2>🩺 Hồ sơ bệnh án</h2>
+        <p id="mr-total-text">Đang tải...</p>
+      </div>
+
+      <!-- Thống kê nhanh -->
+      <div class="mr-stats-row">
+        <div class="mr-stat-card">
+          <div class="mr-stat-icon">📋</div>
+          <div class="mr-stat-info">
+            <p>Tổng hồ sơ</p>
+            <h3 id="stat-total">0</h3>
+          </div>
+        </div>
+        <div class="mr-stat-card">
+          <div class="mr-stat-icon">🟠</div>
+          <div class="mr-stat-info">
+            <p>Cần theo dõi</p>
+            <h3 id="stat-followup" style="color: #c2410c">0</h3>
+          </div>
+        </div>
+        <div class="mr-stat-card">
+          <div class="mr-stat-icon">📆</div>
+          <div class="mr-stat-info">
+            <p>Có lịch tái khám</p>
+            <h3 id="stat-revisit" style="color: #2ecc71">0</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="mr-toolbar">
+        <div class="mr-search-wrap">
+          <input
+            type="text"
+            class="mr-search"
+            id="mrSearch"
+            placeholder="Tìm tên bệnh nhân, mã lịch, bác sĩ..."
+            oninput="handleSearch()"
+          />
+        </div>
+        <div class="mr-filter-group">
+          <button
+            class="mr-filter-btn active"
+            onclick="filterRecords('all', this)"
+          >
+            Tất cả
+          </button>
+          <button class="mr-filter-btn" onclick="filterRecords('good', this)">
+            🟢 Tốt
+          </button>
+          <button
+            class="mr-filter-btn"
+            onclick="filterRecords('needFollowUp', this)"
+          >
+            🟠 Theo dõi
+          </button>
+          <button
+            class="mr-filter-btn"
+            onclick="filterRecords('serious', this)"
+          >
+            🔴 Nghiêm trọng
+          </button>
+        </div>
+      </div>
+
+      <!-- Bảng danh sách -->
+      <div class="mr-table-wrap">
+        <table class="mr-table">
+          <thead>
+            <tr>
+              <th>Bệnh nhân</th>
+              <th>Mã lịch • Bác sĩ</th>
+              <th>Dịch vụ • Ngày khám</th>
+              <th>Chẩn đoán</th>
+              <th>Kết quả</th>
+              <th>Tái khám</th>
+              <th style="text-align: center">Xem</th>
+            </tr>
+          </thead>
+          <tbody id="mr-table-body">
+            <tr>
+              <td
+                colspan="7"
+                style="text-align: center; padding: 40px; color: #94a3b8"
+              >
+                Đang tải dữ liệu...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT HỒ SƠ -->
+
+    <script src="js/api.js"></script>
+    <script>
+      const API_URL = "http://localhost:5000/api";
+      let allRecords = [];
+      let filteredRecords = [];
+      let currentResultFilter = "all";
+
+      const resultMap = {
+        good: { text: "🟢 Tốt", cls: "pill-good" },
+        normal: { text: "🟡 Bình thường", cls: "pill-normal" },
+        needFollowUp: { text: "🟠 Cần theo dõi", cls: "pill-needFollowUp" },
+        serious: { text: "🔴 Nghiêm trọng", cls: "pill-serious" },
+      };
+
+      async function loadRecords() {
+        try {
+          const res = await fetch(`${API_URL}/medical-records`);
+          const data = await res.json();
+          allRecords = data.success ? data.data : [];
+          updateStats();
+          applyFilters();
+        } catch (err) {
+          document.getElementById("mr-table-body").innerHTML =
+            '<tr><td colspan="7" style="text-align:center;color:red;padding:40px;">Lỗi kết nối máy chủ!</td></tr>';
+        }
+      }
+
+      function updateStats() {
+        document.getElementById("stat-total").innerText = allRecords.length;
+        document.getElementById("stat-followup").innerText = allRecords.filter(
+          (r) => r.result === "needFollowUp" || r.result === "serious",
+        ).length;
+        document.getElementById("stat-revisit").innerText = allRecords.filter(
+          (r) => r.followUpDate,
+        ).length;
+        document.getElementById("mr-total-text").innerText =
+          `${allRecords.length} hồ sơ bệnh án • MongoDB`;
+      }
+
+      function handleSearch() {
+        applyFilters();
+      }
+
+      function filterRecords(type, btn) {
+        currentResultFilter = type;
+        document
+          .querySelectorAll(".mr-filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilters();
+      }
+
+      function applyFilters() {
+        const term = document.getElementById("mrSearch").value.toLowerCase();
+        filteredRecords = allRecords.filter((r) => {
+          const matchSearch =
+            !term ||
+            (r.patientName || "").toLowerCase().includes(term) ||
+            (r.bookingCode || "").toLowerCase().includes(term) ||
+            (r.doctorName || "").toLowerCase().includes(term) ||
+            (r.diagnosis || "").toLowerCase().includes(term);
+          const matchFilter =
+            currentResultFilter === "all" || r.result === currentResultFilter;
+          return matchSearch && matchFilter;
+        });
+        renderTable();
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById("mr-table-body");
+        if (filteredRecords.length === 0) {
+          tbody.innerHTML = `
+                    <tr><td colspan="7">
+                        <div class="empty-state">
+                            <span class="e-icon">🩺</span>
+                            <h3>Không có hồ sơ nào</h3>
+                            <p>Hoàn thành lịch khám để tự động tạo hồ sơ bệnh án</p>
+                        </div>
+                    </td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filteredRecords
+          .map((r) => {
+            const res = resultMap[r.result] || resultMap.normal;
+            return `
+                <tr>
+                    <td>
+                        <div class="p-name">${r.patientName || "—"}</div>
+                        <div class="p-phone">📱 ${r.patientPhone || "—"}</div>
+                    </td>
+                    <td>
+                        <div class="t-code">${r.bookingCode || "—"}</div>
+                        <div class="p-phone">👨‍⚕️ ${r.doctorName || "—"}</div>
+                    </td>
+                    <td>
+                        <div style="font-size:13px; font-weight:600; color:#334155;">${r.service || "—"}</div>
+                        <div class="p-phone">📅 ${r.timeSlot || ""} • ${r.date || "—"}</div>
+                    </td>
+                    <td>
+                        <div class="t-diagnosis" title="${r.diagnosis || ""}">${r.diagnosis || "Chưa có"}</div>
+                    </td>
+                    <td>
+                        <span class="mr-result-pill ${res.cls}">${res.text}</span>
+                    </td>
+                    <td>
+                        ${
+                          r.followUpDate
+                            ? `<span style="color:#c2410c; font-weight:700; font-size:13px;">📆 ${r.followUpDate}</span>`
+                            : `<span style="color:#94a3b8; font-size:12px;">Không có</span>`
+                        }
+                    </td>
+                    <td style="text-align:center">
+                        <button class="btn-view-mr" onclick="viewRecord('${r._id}')">📋 Chi tiết</button>
+                    </td>
+                </tr>`;
+          })
+          .join("");
+      }
+
+      async function viewRecord(id) {
+        try {
+          const res = await fetch(`${API_URL}/medical-records/${id}`);
+          const result = await res.json();
+          if (!result.success) {
+            alert("Không tải được hồ sơ!");
+            return;
+          }
+
+          const r = result.data;
+          const resInfo = resultMap[r.result] || resultMap.normal;
+
+          document.getElementById("view-record-body").innerHTML = `
+                    <div class="record-view-grid">
+                        <div class="rv-header">
+                            <div class="rv-code">🪪 ${r.bookingCode}</div>
+                            <div class="rv-result-badge rv-${r.result}">${resInfo.text}</div>
+                        </div>
+                        <div class="rv-info-row">
+                            <div class="rv-info-box"><label>👤 Bệnh nhân</label><span>${r.patientName} • ${r.patientPhone}</span></div>
+                            <div class="rv-info-box"><label>👨‍⚕️ Bác sĩ</label><span>${r.doctorName}</span></div>
+                            <div class="rv-info-box"><label>🏥 Dịch vụ</label><span>${r.service}</span></div>
+                            <div class="rv-info-box"><label>📅 Thời gian</label><span>${r.timeSlot} • ${r.date}</span></div>
+                        </div>
+                        <div class="rv-section">
+                            <div class="rv-field"><label>🩺 Triệu chứng</label><p>${r.symptoms || "Không ghi nhận"}</p></div>
+                            <div class="rv-field"><label>📋 Chẩn đoán</label><p class="rv-diagnosis">${r.diagnosis || "Chưa có"}</p></div>
+                            <div class="rv-field"><label>💊 Phác đồ điều trị</label><p>${r.treatment || "Không có"}</p></div>
+                            <div class="rv-field"><label>💉 Đơn thuốc</label><p>${r.prescription || "Không kê đơn"}</p></div>
+                            ${r.followUpDate ? `<div class="rv-field rv-followup"><label>📆 Ngày tái khám</label><p>${r.followUpDate}</p></div>` : ""}
+                            ${r.notes ? `<div class="rv-field"><label>📝 Ghi chú</label><p>${r.notes}</p></div>` : ""}
+                        </div>
+                        <div class="rv-footer">
+                            <span>💰 Chi phí: <strong>${r.fee}</strong></span>
+                            <span>🕐 Tạo lúc: ${new Date(r.createdAt).toLocaleString("vi-VN")}</span>
+                        </div>
+                    </div>`;
+
+          document.getElementById("viewRecordModal").classList.add("active");
+        } catch (err) {
+          alert("Lỗi tải hồ sơ!");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadRecords);
+    </script>
+    <link rel="stylesheet" href="css/ai-chat.css" />
+    <script src="js/ai-chat.js"></script>
+  </body>
+</html>

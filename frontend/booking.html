@@ -1,52 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Đặt lịch khám - EyeCare</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/booking.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/booking.css" />
+  </head>
+  <body>
     <div class="sidebar">
-        <div class="sidebar-logo">👁️ EyeCare</div>
-        <a href="home.html" class="nav-item">🏠 Tổng quan</a>
-        <a href="booking.html" class="nav-item active">📅 Đặt lịch khám</a>
-        <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
-        <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
-        <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
-        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+      <div class="sidebar-logo">👁️ EyeCare</div>
+      <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+      <a href="booking.html" class="nav-item active">📅 Đặt lịch khám</a>
+      <a href="history.html" class="nav-item">📋 Lịch sử khám</a>
+      <a href="medical-records.html" class="nav-item">🩺 Hồ sơ bệnh án</a>
+      <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+      <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+      <a
+        href="index.html"
+        class="nav-item"
+        style="margin-top: auto; color: #ff8a80 !important"
+        >🚪 Đăng xuất</a
+      >
     </div>
 
     <div class="main-content">
-        <div class="header-title"><h2>Đăng ký khám bệnh</h2></div>
+      <div class="header-title"><h2>Đăng ký khám bệnh</h2></div>
 
-        <div class="booking-container">
-            <div class="stepper">
-                <div class="step active" id="step-1"><div class="circle">1</div><span>Chọn BN & Dịch vụ</span></div>
-                <div class="step" id="step-2"><div class="circle">2</div><span>Bác sĩ & Giờ</span></div>
-                <div class="step" id="step-3"><div class="circle">3</div><span>Xác nhận</span></div>
-            </div>
-
-            <div id="step-content">
-                <p style="text-align:center; padding:50px;">Đang tải dữ liệu...</p>
-            </div>
+      <div class="booking-container">
+        <div class="stepper">
+          <div class="step active" id="step-1">
+            <div class="circle">1</div>
+            <span>Chọn BN & Dịch vụ</span>
+          </div>
+          <div class="step" id="step-2">
+            <div class="circle">2</div>
+            <span>Bác sĩ & Giờ</span>
+          </div>
+          <div class="step" id="step-3">
+            <div class="circle">3</div>
+            <span>Xác nhận</span>
+          </div>
         </div>
+
+        <div id="step-content">
+          <p style="text-align: center; padding: 50px">Đang tải dữ liệu...</p>
+        </div>
+      </div>
     </div>
 
     <div class="modal-overlay" id="successModal">
-        <div class="modal-content" style="max-width: 400px; text-align: center; border-radius: 25px; padding: 40px 30px;">
-            <div style="background:#E8F5E9; color:#2ECC71; width:80px; height:80px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:45px; margin:0 auto 20px;">✅</div>
-            <h2 style="color:#2ECC71; margin-bottom:10px;">Đăng ký thành công!</h2>
-            <p style="color:#777; margin-bottom:25px;">Lịch khám đã được lưu vào hệ thống.</p>
-            
-            <div style="background:#f8f9fa; border-radius:15px; padding:20px; text-align:left; font-size:14px; line-height:1.8; margin-bottom:25px;" id="successDetails"></div>
-
-            <button class="btn-primary" style="width:100%; border-radius:30px; padding:15px; margin-bottom:10px;" onclick="window.location.reload()">Đặt lịch mới</button>
-            <button class="btn-outline" style="width:100%; border-radius:30px; padding:15px;" onclick="window.location.href='history.html'">Xem lịch sử khám</button>
+      <div
+        class="modal-content"
+        style="
+          max-width: 400px;
+          text-align: center;
+          border-radius: 25px;
+          padding: 40px 30px;
+        "
+      >
+        <div
+          style="
+            background: #e8f5e9;
+            color: #2ecc71;
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin: 0 auto 20px;
+          "
+        >
+          ✅
         </div>
+        <h2 style="color: #2ecc71; margin-bottom: 10px">Đăng ký thành công!</h2>
+        <p style="color: #777; margin-bottom: 25px">
+          Lịch khám đã được lưu vào hệ thống.
+        </p>
+
+        <div
+          style="
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+          "
+          id="successDetails"
+        ></div>
+
+        <button
+          class="btn-primary"
+          style="
+            width: 100%;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 10px;
+          "
+          onclick="window.location.reload()"
+        >
+          Đặt lịch mới
+        </button>
+        <button
+          class="btn-outline"
+          style="width: 100%; border-radius: 30px; padding: 15px"
+          onclick="window.location.href = 'history.html'"
+        >
+          Xem lịch sử khám
+        </button>
+      </div>
     </div>
 
     <script src="js/api.js"></script>
     <script src="js/booking.js"></script>
-</body>
+    <link rel="stylesheet" href="css/ai-chat.css" />
+    <script src="js/ai-chat.js"></script>
+  </body>
 </html>

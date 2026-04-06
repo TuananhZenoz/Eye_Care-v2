@@ -1,0 +1,222 @@
+.mr-page-header {
+  margin-bottom: 25px;
+}
+.mr-page-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e293b;
+}
+.mr-page-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.mr-toolbar {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f4f6f8;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.mr-search {
+  flex: 1;
+  padding: 11px 15px 11px 40px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #f9fafc;
+  outline: none;
+}
+.mr-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(10, 74, 155, 0.1);
+  background: white;
+}
+.mr-search-wrap {
+  flex: 1;
+  position: relative;
+}
+.mr-search-wrap::before {
+  content: "🔍";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+.mr-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.mr-stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 1px solid #f4f6f8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.mr-stat-icon {
+  font-size: 32px;
+}
+.mr-stat-info p {
+  margin: 0 0 3px;
+  color: #64748b;
+  font-size: 13px;
+}
+.mr-stat-info h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0a4a9b;
+}
+
+/* Danh sách hồ sơ dạng bảng */
+.mr-table-wrap {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f4f6f8;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+.mr-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mr-table th {
+  background: #f8f9fc;
+  color: #6e7687;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border-bottom: 2px solid #edf0f5;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+.mr-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+}
+.mr-table tr:last-child td {
+  border-bottom: none;
+}
+.mr-table tr:hover td {
+  background: #fafbfc;
+}
+
+.mr-result-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.pill-good {
+  background: #f0fdf4;
+  color: #15803d;
+}
+.pill-normal {
+  background: #fefce8;
+  color: #a16207;
+}
+.pill-needFollowUp {
+  background: #fff7ed;
+  color: #c2410c;
+}
+.pill-serious {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mr-table .p-name {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 14px;
+}
+.mr-table .p-phone {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.mr-table .t-code {
+  font-weight: 800;
+  color: #0a4a9b;
+  font-size: 13px;
+}
+.mr-table .t-diagnosis {
+  color: #334155;
+  font-size: 13px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-view-mr {
+  background: linear-gradient(135deg, #0a4a9b, #1a73e8);
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-view-mr:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10, 74, 155, 0.3);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+}
+.empty-state .e-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  display: block;
+}
+.empty-state h3 {
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+/* Filter chips */
+.mr-filter-group {
+  display: flex;
+  gap: 10px;
+}
+.mr-filter-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mr-filter-btn.active {
+  background: #0a4a9b;
+  color: white;
+  border-color: #0a4a9b;
+}

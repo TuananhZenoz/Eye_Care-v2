@@ -1,58 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Lịch sử khám - EyeCare Web</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/history.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/history.css" />
+  </head>
+  <body>
     <div class="sidebar">
-        <div class="sidebar-logo">👁️ EyeCare</div>
-        <a href="home.html" class="nav-item">🏠 Tổng quan</a>
-        <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
-        <a href="history.html" class="nav-item active">📋 Lịch sử khám</a>
-        <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
-        <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
-        <a href="index.html" class="nav-item" style="margin-top: auto; color: #FF8A80 !important;">🚪 Đăng xuất</a>
+      <div class="sidebar-logo">👁️ EyeCare</div>
+      <a href="home.html" class="nav-item">🏠 Tổng quan</a>
+      <a href="booking.html" class="nav-item">📅 Đặt lịch khám</a>
+      <a href="history.html" class="nav-item active">📋 Lịch sử khám</a>
+      <a href="medical-records.html" class="nav-item">🩺 Hồ sơ bệnh án</a>
+      <a href="patients.html" class="nav-item">👥 Quản lý Bệnh nhân</a>
+      <a href="profile.html" class="nav-item">⚙️ Cài đặt hệ thống</a>
+      <a
+        href="index.html"
+        class="nav-item"
+        style="margin-top: auto; color: #ff8a80 !important"
+        >🚪 Đăng xuất</a
+      >
     </div>
 
     <div class="main-content">
-        <div class="header-title" style="margin-bottom: 25px;">
+      <div class="header-title" style="margin-bottom: 25px">
+        <div>
+          <h2 style="font-size: 28px; font-weight: 800; color: #1e293b">
+            Lịch sử khám bệnh
+          </h2>
+          <p
+            id="totalCount"
+            style="
+              color: #64748b;
+              font-size: 14px;
+              margin-top: 5px;
+              font-weight: 500;
+            "
+          >
+            Đang tải...
+          </p>
+        </div>
+      </div>
+
+      <div class="summary-dashboard">
+        <div class="stat-box">
+          <h2 id="stat-completed">0</h2>
+          <p>Hoàn thành</p>
+        </div>
+        <div class="stat-box">
+          <h2 id="stat-upcoming">0</h2>
+          <p>Sắp tới</p>
+        </div>
+        <div class="stat-box">
+          <h2 id="stat-cancelled">0</h2>
+          <p>Đã hủy</p>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterHistory('all', this)">
+          Tất cả
+        </button>
+        <button class="filter-btn" onclick="filterHistory('upcoming', this)">
+          📅 Sắp tới
+        </button>
+        <button class="filter-btn" onclick="filterHistory('completed', this)">
+          ✅ Hoàn thành
+        </button>
+        <button class="filter-btn" onclick="filterHistory('cancelled', this)">
+          ❌ Đã hủy
+        </button>
+      </div>
+
+      <div id="appt-list" class="history-list"></div>
+    </div>
+
+    <!-- ======== MODAL NHẬP HỒ SƠ ======== -->
+    <div class="modal-overlay" id="completeModal">
+      <div class="mr-modal">
+        <div class="modal-body">
+          <button class="close-btn" onclick="closeCompleteModal()">✕</button>
+
+          <div class="mr-modal-header">
+            <div class="mr-modal-icon">📋</div>
             <div>
-                <h2 style="font-size: 28px; font-weight: 800; color: #1e293b;">Lịch sử khám bệnh</h2>
-                <p id="totalCount" style="color: #64748b; font-size: 14px; margin-top: 5px; font-weight: 500;">0 lịch khám • MongoDB</p>
+              <h2>Lập hồ sơ bệnh án</h2>
+              <p>Điền kết quả khám để hoàn thành lịch hẹn</p>
             </div>
-        </div>
+          </div>
 
-        <div class="summary-dashboard">
-            <div class="stat-box">
-                <h2 id="stat-completed">0</h2>
-                <p>Hoàn thành</p>
+          <div class="mr-booking-summary">
+            <div class="mr-sum-row">
+              <div class="mr-sum-item">
+                <label>Mã lịch</label
+                ><span id="mr-bookingCode" class="mr-code">—</span>
+              </div>
+              <div class="mr-sum-item">
+                <label>Bệnh nhân</label><span id="mr-patient">—</span>
+              </div>
+              <div class="mr-sum-item">
+                <label>Bác sĩ</label><span id="mr-doctor">—</span>
+              </div>
             </div>
-            <div class="stat-box">
-                <h2 id="stat-upcoming">0</h2>
-                <p>Sắp tới</p>
+            <div class="mr-sum-row">
+              <div class="mr-sum-item">
+                <label>Dịch vụ</label><span id="mr-service">—</span>
+              </div>
+              <div class="mr-sum-item">
+                <label>Thời gian</label><span id="mr-datetime">—</span>
+              </div>
+              <div class="mr-sum-item">
+                <label>Chi phí</label><span id="mr-fee" class="mr-fee">—</span>
+              </div>
             </div>
-            <div class="stat-box">
-                <h2 id="stat-cancelled">0</h2>
-                <p>Đã hủy</p>
-            </div>
-        </div>
+          </div>
 
-        <div class="filter-group">
-            <button class="filter-btn active" onclick="filterHistory('all', this)">Tất cả</button>
-            <button class="filter-btn" onclick="filterHistory('upcoming', this)">📅 Sắp tới</button>
-            <button class="filter-btn" onclick="filterHistory('completed', this)">✅ Hoàn thành</button>
-            <button class="filter-btn" onclick="filterHistory('cancelled', this)">❌ Đã hủy</button>
-        </div>
+          <div class="mr-field-group">
+            <label class="mr-label">🩺 Kết quả khám tổng quát</label>
+            <div class="mr-result-grid">
+              <label class="mr-result-card good">
+                <input
+                  type="radio"
+                  name="mr-result-radio"
+                  value="good"
+                  onchange="document.getElementById('mr-result').value = 'good'"
+                />
+                <span class="dot"></span><span>🟢 Tốt</span>
+              </label>
+              <label class="mr-result-card normal">
+                <input
+                  type="radio"
+                  name="mr-result-radio"
+                  value="normal"
+                  checked
+                  onchange="
+                    document.getElementById('mr-result').value = 'normal'
+                  "
+                />
+                <span class="dot"></span><span>🟡 Bình thường</span>
+              </label>
+              <label class="mr-result-card followup">
+                <input
+                  type="radio"
+                  name="mr-result-radio"
+                  value="needFollowUp"
+                  onchange="
+                    document.getElementById('mr-result').value = 'needFollowUp'
+                  "
+                />
+                <span class="dot"></span><span>🟠 Theo dõi</span>
+              </label>
+              <label class="mr-result-card serious">
+                <input
+                  type="radio"
+                  name="mr-result-radio"
+                  value="serious"
+                  onchange="
+                    document.getElementById('mr-result').value = 'serious'
+                  "
+                />
+                <span class="dot"></span><span>🔴 Nghiêm trọng</span>
+              </label>
+            </div>
+            <select id="mr-result" style="display: none">
+              <option value="good">Tốt</option>
+              <option value="normal" selected>Bình thường</option>
+              <option value="needFollowUp">Cần theo dõi</option>
+              <option value="serious">Nghiêm trọng</option>
+            </select>
+          </div>
 
-        <div id="appt-list" class="history-list">
-            <p style="text-align:center; padding: 50px; color: #94a3b8;">Đang tải dữ liệu từ MongoDB...</p>
+          <div class="mr-field-group">
+            <label class="mr-label">😣 Triệu chứng</label>
+            <textarea
+              id="mr-symptoms"
+              class="mr-textarea"
+              rows="2"
+              placeholder="Mô tả triệu chứng bệnh nhân..."
+            ></textarea>
+          </div>
+          <div class="mr-field-group">
+            <label class="mr-label"
+              >📋 Chẩn đoán <span class="req-star">*</span></label
+            >
+            <textarea
+              id="mr-diagnosis"
+              class="mr-textarea"
+              rows="2"
+              placeholder="Nhập chẩn đoán của bác sĩ..."
+            ></textarea>
+          </div>
+          <div class="mr-field-group">
+            <label class="mr-label">💊 Phác đồ điều trị</label>
+            <textarea
+              id="mr-treatment"
+              class="mr-textarea"
+              rows="2"
+              placeholder="Hướng dẫn điều trị, sinh hoạt..."
+            ></textarea>
+          </div>
+          <div class="mr-field-group">
+            <label class="mr-label">💉 Đơn thuốc</label>
+            <textarea
+              id="mr-prescription"
+              class="mr-textarea"
+              rows="3"
+              placeholder="VD: Tobramycin 0.3% - nhỏ 2 giọt/lần, 4 lần/ngày x 7 ngày..."
+            ></textarea>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+            <div class="mr-field-group" style="margin-bottom: 0">
+              <label class="mr-label">📆 Ngày tái khám</label>
+              <input
+                type="text"
+                id="mr-followup"
+                class="mr-input"
+                placeholder="VD: 15/05/2025"
+              />
+            </div>
+            <div class="mr-field-group" style="margin-bottom: 0">
+              <label class="mr-label">📝 Ghi chú</label>
+              <input
+                type="text"
+                id="mr-notes"
+                class="mr-input"
+                placeholder="Lưu ý đặc biệt..."
+              />
+            </div>
+          </div>
+
+          <button
+            id="btnSaveComplete"
+            class="btn-save-complete"
+            onclick="saveAndComplete()"
+          >
+            ✅ Lưu hồ sơ & Hoàn thành lịch khám
+          </button>
         </div>
+      </div>
+    </div>
+
+    <!-- ======== MODAL XEM HỒ SƠ ======== -->
+    <div class="modal-overlay" id="viewRecordModal">
+      <div class="mr-modal">
+        <div class="modal-body">
+          <button class="close-btn" onclick="closeViewModal()">✕</button>
+          <div class="mr-modal-header">
+            <div
+              class="mr-modal-icon"
+              style="background: linear-gradient(135deg, #2ecc71, #27ae60)"
+            >
+              📄
+            </div>
+            <div>
+              <h2>Hồ sơ bệnh án</h2>
+              <p>Chi tiết kết quả khám bệnh</p>
+            </div>
+          </div>
+          <div id="view-record-body"></div>
+        </div>
+      </div>
     </div>
 
     <script src="js/api.js"></script>
-    <script src="js/history.js?v=4"></script>
-</body>
+    <script src="js/history.js"></script>
+  </body>
 </html>
